@@ -1,0 +1,61 @@
+@media(max-width:1050px) {
+    .balance {
+        grid-column: 1/-1
+    }
+
+    .stat {
+        grid-column: span 6
+    }
+
+    .wide,
+    .narrow {
+        grid-column: 1/-1
+    }
+}
+
+@media(max-width:700px) {
+    .app {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "side" "main";
+        align-content: start
+    }
+
+    aside {
+        padding: 12px;
+        gap: 8px;
+        border-inline-end: 0
+    }
+
+    nav {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    main {
+        padding: 12px;
+        gap: 12px
+    }
+}
+
+@media(max-width:420px) {
+    .row small {
+        display: none
+    }
+
+    .row {
+        grid-template-columns: minmax(0, 1fr) auto
+    }
+}
+
+@media(prefers-color-scheme:dark) {
+    :root {
+        --bg: #0d1a17;
+        --card: #152723;
+        --ink: #e6f2ee;
+        --mute: #97b0a8;
+        --line: #27413a;
+        --main: #1c8a70;
+        --gold: #eab54a;
+        --up: #4fd1a1;
+        --down: #ff8a98
+    }
+}

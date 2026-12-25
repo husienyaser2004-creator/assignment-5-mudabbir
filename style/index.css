@@ -1,0 +1,252 @@
+:root {
+    color-scheme: light dark;
+    --bg: #eef3f1;
+    --card: #fff;
+    --ink: #14332c;
+    --mute: #5f766f;
+    --line: #dbe6e2;
+    --main: #0f6b57;
+    --on: #fff;
+    --gold: #d99a1e;
+    --up: #12805c;
+    --down: #b83a4b
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    font-family: Cairo, Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6
+}
+
+/* الهيكل الأساسي */
+.app {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas: "side main";
+    min-height: 100vh
+}
+
+aside {
+    grid-area: side;
+    background: var(--card);
+    border-inline-end: 1px solid var(--line);
+    padding: 20px;
+    display: grid;
+    gap: 24px;
+    align-content: start
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--main)
+}
+
+nav {
+    display: grid;
+    gap: 4px
+}
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 10px
+}
+
+nav a:hover,
+nav a:focus-visible {
+    outline: 2px solid var(--main)
+}
+
+nav a.active {
+    background: var(--main);
+    color: var(--on)
+}
+
+main {
+    grid-area: main;
+    padding: 20px;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    grid-template-columns: repeat(12, minmax(0, 1fr))
+}
+
+/* الكروت */
+.head,
+.balance,
+.stat,
+.card {
+    min-width: 0
+}
+
+.head {
+    grid-column: 1/-1
+}
+
+.head h1 {
+    font-size: 1.4rem
+}
+
+small {
+    color: var(--mute);
+    font-size: .82rem
+}
+
+.card,
+.stat,
+.balance {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px
+}
+
+.balance {
+    grid-column: span 6;
+    background: var(--main);
+    color: var(--on);
+    border: 0
+}
+
+.balance b {
+    display: block;
+    font-size: 2.4rem;
+    font-weight: 800
+}
+
+.stat {
+    grid-column: span 3
+}
+
+.stat b {
+    display: block;
+    font-size: 1.6rem
+}
+
+.up {
+    color: var(--up)
+}
+
+.down {
+    color: var(--down)
+}
+
+.wide {
+    grid-column: span 8
+}
+
+.narrow {
+    grid-column: span 4
+}
+
+h2 {
+    font-size: 1.05rem;
+    margin-bottom: 12px
+}
+
+/* صفوف المعاملات والفواتير */
+.rows {
+    display: grid
+}
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 16px;
+    align-items: center;
+    padding: 9px 0;
+    border-top: 1px solid var(--line)
+}
+
+.row b {
+    text-align: end;
+    min-width: 6ch
+}
+
+.two .row {
+    grid-template-columns: minmax(0, 1fr) auto
+}
+
+/* الرسم البياني */
+.chart {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    text-align: center
+}
+
+.bars {
+    display: grid;
+    grid-template-columns: repeat(2, 18px);
+    justify-content: center;
+    align-items: end;
+    height: 160px;
+    gap: 5px
+}
+
+.bars i {
+    height: var(--h);
+    background: var(--main);
+    border-radius: 6px 6px 0 0
+}
+
+.bars i+i {
+    background: var(--gold)
+}
+
+.key {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 16px;
+    margin-top: 10px
+}
+
+.key span::before {
+    content: "■ ";
+    color: var(--main)
+}
+
+.key span+span::before {
+    color: var(--gold)
+}
+
+/* الميزانية */
+.budget {
+    display: grid;
+    gap: 14px
+}
+
+.item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px
+}
+
+.track {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: var(--p) 1fr;
+    height: 9px;
+    background: var(--line);
+    border-radius: 9px;
+    overflow: hidden
+}
+
+.track i {
+    background: var(--main)
+}
+
+.track.full i {
+    background: var(--down)
+}
+
